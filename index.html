@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f8f8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cortex">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Cortex</title>
+<style id="vault-style">
+*{box-sizing:border-box}
+:root{color:#17363b;background:#f6f8f8;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif}
+body,h1,p{margin:0}
+main{min-height:100vh;min-height:100dvh;display:grid;place-content:center;padding:35px 25px calc(48px + env(safe-area-inset-bottom))}
+article{width:min(100%,385px);margin:auto}
+header{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:650;margin-bottom:44px}
+svg{width:44px;height:44px;display:block}
+h1{font-size:27px;line-height:1.35}
+p{color:#4a666c;font-size:16px;margin:13px 0 24px;line-height:1.7}
+input,button{width:100%;border:1px solid #cad8d9;border-radius:11px;padding:15px;font:inherit;font-size:16px;background:white;color:inherit}
+input:focus-visible,button:focus-visible{outline:3px solid #87cfc4;outline-offset:2px}
+button{cursor:pointer;background:#006b61;color:#fff;font-weight:600;margin-top:12px;border:0}
+button:disabled{opacity:.5}
+[hidden]{display:none!important}
+#wait{height:4px;border-radius:8px;background:#dcebea;overflow:hidden}
+#wait:after{content:"";display:block;width:45%;height:100%;background:#097d70;animation:wait 1.3s infinite ease-in-out alternate}
+@keyframes wait{to{transform:translateX(124%)}}
+@media(prefers-reduced-motion:reduce){#wait:after{animation:none}}
+</style>
+<script defer src="./open.js"></script>
+</head>
+<body>
+<main id="gate">
+<article>
+<header><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#123e40"/><path d="M11 15l7-4 8 4 7-4v18l-7 4-8-4-7 4ZM18 11v18M26 15v18" stroke="#fff" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg>Cortex</header>
+<h1 id="state">正在打开</h1>
+<p role="status" id="message"></p>
+<div id="wait"></div>
+<form id="unlock" hidden>
+<input type="password" id="secret" name="code" aria-label="解锁码或完整链接" placeholder="解锁码或完整链接" autocomplete="off" required autocapitalize="off" autocorrect="off" spellcheck="false">
+<button type="submit">解锁</button>
+</form>
+<button id="reload" hidden>重试</button>
+<noscript>请在浏览器中启用 JavaScript。</noscript>
+</article>
+</main>
+</body>
+</html>
